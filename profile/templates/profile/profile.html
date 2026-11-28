@@ -1,0 +1,444 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Josephine Bracken | Facebook</title>
+
+    <link rel="stylesheet" href="{% static 'profile/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="facebook-brand">
+                <i class="fa-brands fa-facebook"></i>
+                <span>facebook</span>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <button class="nav-icon" title="Home">
+                <i class="fa-solid fa-house"></i>
+            </button>
+
+            <button class="nav-icon" title="Notifications">
+                <i class="fa-solid fa-bell"></i>
+            </button>
+
+            <div class="nav-profile">
+                {% if profile.profile_picture %}
+                    <img src="{{ profile.profile_picture.url }}" alt="Profile">
+                {% else %}
+                    JB
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- PROFILE HEADER -->
+    <header class="profile-header">
+
+        <div class="cover-photo">
+            <div class="cover-label">Josephine Bracken</div>
+        </div>
+
+        <div class="profile-details">
+
+            <!-- MAIN PROFILE PHOTO -->
+            <div class="profile-picture">
+                {% if profile.profile_picture %}
+                    <img src="{{ profile.profile_picture.url }}" alt="Josephine Bracken">
+                {% else %}
+                    <span>JB</span>
+                {% endif %}
+            </div>
+
+            <div class="profile-info">
+                <h1>Josephine Bracken</h1>
+                <p>Irish-born woman remembered in Philippine history.</p>
+            </div>
+
+            <!-- CHANGE PHOTO -->
+            <form method="POST" enctype="multipart/form-data" class="photo-form">
+                {% csrf_token %}
+
+                <label for="profile_picture" class="photo-button">
+                    <i class="fa-solid fa-camera"></i>
+                    Change photo
+                </label>
+
+                <input
+                    type="file"
+                    name="profile_picture"
+                    id="profile_picture"
+                    accept="image/*"
+                    hidden
+                >
+            </form>
+
+        </div>
+
+        <!-- PROFILE TABS -->
+        <div class="profile-tabs">
+            <button class="tab-link active" data-tab="posts">Posts</button>
+            <button class="tab-link" data-tab="about">About</button>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- POSTS TAB -->
+        <section id="posts" class="tab-content active">
+
+            <!-- INTRODUCTION -->
+            <aside class="intro-card">
+                <h2>Intro</h2>
+
+                <p class="intro-text">
+                    Isang Irish na napadpad sa Pilipinas at naging mundo ni
+                    Dr. José Rizal. Hindi lang basta bisita sa Dapitan,
+                    naging special someone pa!
+                </p>
+
+                <div class="intro-divider"></div>
+
+                <div class="intro-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Dapitan, Philippines</span>
+                </div>
+
+                <div class="intro-item">
+                    <i class="fa-solid fa-calendar"></i>
+                    <span>Born August 9, 1876</span>
+                </div>
+
+                <div class="intro-item">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Part of Philippine history</span>
+                </div>
+            </aside>
+
+
+            <!-- POSTS COLUMN -->
+            <div class="posts-column">
+
+                <!-- CREATE POST -->
+                <div class="create-post">
+
+                    <div class="small-profile-picture">
+                        {% if profile.profile_picture %}
+                            <img src="{{ profile.profile_picture.url }}" alt="Profile">
+                        {% else %}
+                            <span>JB</span>
+                        {% endif %}
+                    </div>
+
+                    <input
+                        type="text"
+                        placeholder="What's on your mind, Josephine?"
+                        disabled
+                    >
+
+                    <button class="create-post-icon" title="Create post">
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+
+                </div>
+
+
+                <!-- POST CARD -->
+                <article class="post-card">
+
+                    <!-- POST HEADER -->
+                    <div class="post-header">
+
+                        <div class="post-avatar">
+                            {% if profile.profile_picture %}
+                                <img src="{{ profile.profile_picture.url }}" alt="Profile">
+                            {% else %}
+                                <span>JB</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="post-author">
+                            <strong>Josephine Bracken</strong>
+                            <span>
+                                Historical post ·
+                                <i class="fa-solid fa-earth-americas"></i>
+                                Public
+                            </span>
+                        </div>
+
+                        <button class="more-button" title="More options">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </button>
+
+                    </div>
+
+
+                    <!-- POST TEXT -->
+                    <div class="post-text">
+                        Ang lala mo, Jose Rizal!! 
+                    </div>
+
+
+                    <!-- POST IMAGE AREA -->
+                    <div class="post-image">
+                        <div class="post-image-placeholder">
+                            <i class="fa-regular fa-image"></i>
+                            <span>Josephine Bracken</span>
+                        </div>
+                    </div>
+
+
+                    <!-- POST COUNTS -->
+                    <div class="post-stats">
+                        <span class="like-stat">
+                            <i class="fa-solid fa-thumbs-up"></i>
+                            <span class="like-count">120</span> likes
+                        </span>
+
+                        <span>
+                            <span class="comment-count">0</span> comments
+                        </span>
+                    </div>
+
+
+                    <!-- LIKE, COMMENT, SHARE -->
+                    <div class="post-actions">
+
+                        <button class="action-button like-button">
+                            <i class="fa-regular fa-thumbs-up"></i>
+                            <span>Like</span>
+                        </button>
+
+                        <button class="action-button comment-button">
+                            <i class="fa-regular fa-comment"></i>
+                            <span>Comment</span>
+                        </button>
+
+                        <button class="action-button share-button">
+                            <i class="fa-solid fa-share"></i>
+                            <span>Share</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- COMMENT SECTION -->
+                    <div class="comment-section" hidden>
+
+                        <div class="comment-list"></div>
+
+                        <form class="comment-form">
+                            <input
+                                type="text"
+                                placeholder="Write a comment..."
+                                required
+                            >
+
+                            <button type="submit">Send</button>
+                        </form>
+
+                    </div>
+
+
+                    <!-- SHARE SECTION -->
+                    <div class="share-panel" hidden>
+
+                        <span class="share-title">Share this post</span>
+
+                        <button class="copy-link-button">
+                            <i class="fa-solid fa-link"></i>
+                            Copy post link
+                        </button>
+
+                        <span class="copy-message"></span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT TAB -->
+        <section id="about" class="tab-content about-content">
+
+            <div class="about-card">
+
+                <h2>About Josephine</h2>
+
+                <p class="about-description">
+                    A short overview of her life and historical background.
+                </p>
+
+                <div class="about-divider"></div>
+
+                <div class="about-item">
+                    <span>Full Name</span>
+                    <strong>Josephine Bracken</strong>
+                </div>
+
+                <div class="about-item">
+                    <span>Date of Birth</span>
+                    <strong>August 9, 1876</strong>
+                </div>
+
+                <div class="about-item">
+                    <span>Place of Birth</span>
+                    <strong>Hong Kong</strong>
+                </div>
+
+                <div class="about-item">
+                    <span>Nationality</span>
+                    <strong>Irish</strong>
+                </div>
+
+                <div class="about-item">
+                    <span>Known For</span>
+                    <strong>Her relationship with José Rizal</strong>
+                </div>
+
+                <div class="about-item">
+                    <span>Associated Location</span>
+                    <strong>Dapitan, Philippines</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // UPLOAD PROFILE PHOTO
+        const photoInput = document.getElementById("profile_picture");
+
+        photoInput.addEventListener("change", function () {
+            if (this.files.length > 0) {
+                this.closest("form").submit();
+            }
+        });
+
+
+        // POSTS AND ABOUT TABS
+        const tabLinks = document.querySelectorAll(".tab-link");
+        const tabContents = document.querySelectorAll(".tab-content");
+
+        tabLinks.forEach(button => {
+            button.addEventListener("click", function () {
+
+                tabLinks.forEach(tab => {
+                    tab.classList.remove("active");
+                });
+
+                tabContents.forEach(content => {
+                    content.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+                document.getElementById(this.dataset.tab)
+                    .classList.add("active");
+
+            });
+        });
+
+
+        // LIKE BUTTON
+        const likeButton = document.querySelector(".like-button");
+        const likeCount = document.querySelector(".like-count");
+
+        let liked = false;
+        let likes = 120;
+
+        likeButton.addEventListener("click", function () {
+
+            liked = !liked;
+
+            likes += liked ? 1 : -1;
+
+            likeCount.textContent = likes;
+
+            this.classList.toggle("liked", liked);
+
+            this.innerHTML = liked
+                ? '<i class="fa-solid fa-thumbs-up"></i><span>Liked</span>'
+                : '<i class="fa-regular fa-thumbs-up"></i><span>Like</span>';
+
+        });
+
+
+        // COMMENT BUTTON
+        const commentButton = document.querySelector(".comment-button");
+        const commentSection = document.querySelector(".comment-section");
+
+        commentButton.addEventListener("click", function () {
+
+            commentSection.hidden = !commentSection.hidden;
+
+            if (!commentSection.hidden) {
+                commentSection.querySelector("input").focus();
+            }
+
+        });
+
+
+        // ADD COMMENT
+        const commentForm = document.querySelector(".comment-form");
+        const commentList = document.querySelector(".comment-list");
+        const commentCount = document.querySelector(".comment-count");
+
+        let comments = 0;
+
+        commentForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const input = this.querySelector("input");
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            const comment = document.createElement("div");
+            comment.className = "comment-item";
+
+            const name = document.createElement("strong");
+            name.textContent = "Visitor";
+
+            const text = document.createElement("p");
+            text.textContent = message;
+
+            comment.appendChild(name);
+            comment.appendChild(text);
+
+            commentList.appendChild(comment);
+
+            comments++;
+            commentCount.textContent = comments;
+
+            input.value = "";
+
+        });
+
+
+    </script>
+
+</body>
+</html>
